@@ -37,10 +37,14 @@ print(iast.get_api("པདྨ"))  # padma
 
 `BDRC_lenient` is a search-oriented notation used by [lucene-bo](https://github.com/buda-base/lucene-bo): MST phonology with tone, aspiration, nasalization, contour, ས/ད stops, and vowel length ignored, and `ä` folded to `e`. `sh` is written `S`.
 
+Syllables that do not match a standard Tibetan onset+coda are mapped character by character with a Sanskrit-oriented table: voicing and aspiration are collapsed (`ཀ/ཁ/ག` → `g`, `ཤ/ཥ` → `S`), retroflexes fold to dentals (`ཊ/ཋ/ཌ/ཌྷ` → `d`, `ཎ` → `n`), length and visarga disappear, and anusvara becomes `n`. Legal Tibetan syllables still use the standard path (`གུ་རུ` → `kuru`, not `guru`). `ཀརྨ` and `པདྨ` are hardcoded as `gar ma` and `pe ma`.
+
 ```python
 lenient = bophono.UnicodeToApi(schema="BDRC_lenient")
 print(lenient.get_api("གཤན"))        # Sen
 print(lenient.get_api("འཕྲིན་ལས"))  # trinle
+print(lenient.get_api("ཀརྨ"))        # gar ma
+print(lenient.get_api("པདྨ"))        # pe ma
 ```
 
 ## Outputs

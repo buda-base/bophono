@@ -405,6 +405,11 @@ SKT = {
     'ཏ': 'd',
     'ད': 'd',
     'ན': 'n',
+    'ཊ': 'd',
+    'ཋ': 'd',
+    'ཌ': 'd',
+    'ཌྷ': 'd',
+    'ཎ': 'n',
     'པ': 'b',
     'ཕ': 'b',
     'བ': 'b',
@@ -450,6 +455,11 @@ SKT = {
     'ྠ': 'd',
     'ྡ': 'd',
     'ྣ': 'n',
+    'ྚ': 'd',
+    'ྛ': 'd',
+    'ྜ': 'd',
+    'ྜྷ': 'd',
+    'ྞ': 'n',
     'ྤ': 'b',
     'ྥ': 'b',
     'ྦ': 'b',
@@ -478,6 +488,10 @@ SKT = {
 _HIGH_VOWELS = set("ieouM")
 _VOWEL_LETTERS = set("aieou")
 _DBA_VOWELS = set("\u0f72\u0f74\u0f7a\u0f7c")
+SYLLABLE_EXCEPTIONS = {
+    "ཀརྨ": "gar ma",
+    "པདྨ": "pe ma",
+}
 
 
 def _is_tib_letter_or_digit(c):
@@ -576,6 +590,9 @@ class PhoneticSystemBDRCLenient:
         return res
 
     def convert_syllable(self, s):
+        ex = SYLLABLE_EXCEPTIONS.get(s)
+        if ex is not None:
+            return ex
         phon = self.get_phonetics(s)
         if phon is not None:
             return phon
