@@ -6,10 +6,6 @@ from __future__ import print_function
 import os
 import sys
 from setuptools import setup, find_packages
-import setuptools
-from pkg_resources import parse_version
-
-assert(parse_version(setuptools.__version__) >= parse_version("38.6.0"))
 
 def read(fname):
     return open(os.path.join(os.path.dirname(__file__), fname)).read()
